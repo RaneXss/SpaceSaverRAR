@@ -1,0 +1,47 @@
+SpaceSaverRAR 1.0 - Büyük RAR'ları az disk alanıyla çıkarma
+=======================================================
+
+NE YAPAR?
+Arşivi çıkarırken, okuyup çıkardığı kısmı arşiv dosyasından diskten boşaltır.
+Böylece arşiv ile çıkarılan dosyalar için aynı anda iki kat yer gerekmez.
+Örnek: 70 GB RAR, toplam 100 GB alan (arşiv dahil). Açılmış hali 100 GB'tan
+küçükse çıkarılabilir. Çok parçalı arşivlerde (part1, part2...) biten her
+parça ayrıca silinir. İşlem bitince arşiv tamamen silinmiş olur.
+
+NASIL KULLANILIR?
+1. RAR dosyasını (çok parçalıysa part1'i) SpaceSaverRAR.exe'nin üstüne sürükleyin.
+   Ya da SpaceSaverRAR.exe'yi açıp RAR'ı pencereye sürükleyip Enter'a basın.
+2. Program arşivi inceler, açılmış boyutu ve boş alanı gösterir.
+   Yer zaten yetiyorsa arşive dokunmadan normal çıkarmayı önerir.
+3. Önce TEST yapmayı kabul edin (Enter). Test hiçbir şey silmez; bozuk veri
+   ve yanlış şifre gibi sorunları baştan yakalar.
+4. Uyarıyı okuyun, devam için EVET yazın.
+
+İlk açılışta Windows "bilgisayarınızı korudu" diyebilir (program imzasız).
+"Ek bilgi" > "Yine de çalıştır" ile açılır.
+
+ÖNEMLİ UYARILAR
+- Bu işlem arşivi bilerek siler. Yarıda kalırsa (elektrik kesintisi, bozuk
+  veri, disk dolması, pencereyi kapatma) çıkarılmamış kısım KURTARILAMAZ.
+- İlk seferde bir KOPYA veya küçük bir arşivle deneyin.
+- İşlem sürerken pencereyi ve bilgisayarı kapatmayın. (Program uyku modunu
+  kendisi engeller.)
+- Açılmış boyut arşivden büyükse (sıkıştırma yüksekse), gereken alan açılmış
+  boyut kadardır. Program bunu baştan hesaplar, yetmiyorsa hiç başlamaz.
+- Hedef klasör arşivle aynı sürücüde olmalı (yer orada açılıyor).
+
+SINIRLAR
+- Parça içinden yer boşaltma NTFS (normal Windows diski) gerektirir.
+  exFAT/FAT32 (çoğu USB bellek) desteklemez: orada tek parçalı arşivler
+  çıkarılamaz, çok parçalılarda yalnızca biten parçalar silinir.
+- RAR 1.5 - RAR 5 desteklenir; katı (solid), çok parçalı ve şifreli arşivler dahil.
+- Kısayol/bağlantı kayıtları atlanır. Güvensiz yollar ("..") atlanır.
+- Gölge kopya (Sistem Geri Yükleme) açıksa Windows boşaltılan alanı bir
+  süre geri tutabilir.
+
+KAYNAKTAN DERLEME (isteğe bağlı)
+Go (https://go.dev/dl/) kurulu bir bilgisayarda, kaynak klasöründe:
+    go build -trimpath -ldflags "-s -w" -o SpaceSaverRAR.exe .
+Linux/Mac'ten Windows için:
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o SpaceSaverRAR.exe .
+RAR çözme için açık kaynak github.com/nwaples/rardecode kütüphanesi kullanılır.
