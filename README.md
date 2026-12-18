@@ -15,7 +15,7 @@ SpaceSaverRAR reads the archive from start to end and, while it extracts, frees 
 
 ## Usage
 
-1. Download `SpaceSaverRAR.exe` from the Releases page.
+1. Download [`SpaceSaverRAR.exe`](https://github.com/RaneXss/SpaceSaverRAR/raw/main/SpaceSaverRAR.exe) from this repository (Windows, 64-bit).
 2. Drag the RAR file (the first part of a multi-volume set) onto the exe, or start the exe and drop the file into its window.
 3. The program shows the archive size, the unpacked size and the free space. If normal extraction already fits, it offers that and leaves the archive alone.
 4. Let it test the archive first (default). The test writes nothing and catches bad data or a wrong password before anything is deleted.
